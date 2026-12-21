@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中文情感分析训练控制台 · 下载与使用说明</title>
+<style>
+  :root{
+    --ink:#0f172a; --ink-2:#4b5563; --ink-3:#9ca3af;
+    --line:#e8eaee; --brand:#2563eb;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI",system-ui,sans-serif;
+    color:var(--ink); background:#fff; line-height:1.75;
+  }
+  .wrap{ max-width:760px; margin:0 auto; padding:72px 24px 80px; }
+
+  .tag{
+    display:inline-block; font-size:12.5px; color:var(--ink-2);
+    border:1px solid var(--line); border-radius:999px; padding:4px 12px;
+  }
+  h1{ font-size:30px; font-weight:700; letter-spacing:.5px; margin:18px 0 10px; }
+  .lead{ font-size:15px; color:var(--ink-2); }
+
+  .actions{ display:flex; gap:12px; align-items:center; margin:28px 0 8px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding:0 22px; height:44px; line-height:44px;
+    background:var(--ink); color:#fff; border-radius:9px;
+    font-size:14.5px; font-weight:600; text-decoration:none;
+    transition:background .15s;
+  }
+  .btn:hover{ background:#1e293b; }
+  .btn.ghost{
+    background:#fff; color:var(--ink); border:1px solid var(--line);
+  }
+  .btn.ghost:hover{ background:#f6f7f9; }
+  .hint{ font-size:12.5px; color:var(--ink-3); }
+
+  h2{
+    font-size:13px; font-weight:600; color:var(--ink-2);
+    letter-spacing:1px; margin:44px 0 14px;
+  }
+  ol, ul{ padding-left:20px; color:var(--ink-2); font-size:14.5px; }
+  li{ margin-bottom:10px; }
+  li b{ color:var(--ink); font-weight:600; }
+
+  code{
+    font-family:Consolas,"Courier New",monospace; font-size:13px;
+    background:#f3f4f6; padding:2px 6px; border-radius:4px; color:#111827;
+  }
+  pre{
+    background:#f7f8fa; border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; overflow:auto; margin:10px 0 0;
+  }
+  pre code{ background:none; padding:0; }
+
+  table{ width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; }
+  th, td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th{ color:var(--ink-2); font-weight:600; font-size:13px; }
+
+  .note{
+    margin-top:44px; padding:16px 18px; border:1px solid var(--line);
+    border-radius:10px; font-size:13.5px; color:var(--ink-2);
+  }
+  .note b{ color:var(--ink); }
+  footer{ margin-top:48px; font-size:12.5px; color:var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="tag">课程项目 · 本地运行</span>
+  <h1>中文情感分析训练控制台</h1>
+  <p class="lead">下载后在自己的电脑上运行，训练与推理都在本机完成，数据不上传任何服务器；登录需要管理员分配的账号。</p>
+
+  <div class="actions">
+    <a class="btn" href="https://github.com/wenjianzhu214/sentiment-console/releases/latest/download/sentiment-console.zip">下载压缩包</a>
+    <a class="btn ghost" href="https://github.com/wenjianzhu214/sentiment-console">查看源码</a>
+    <span class="hint">约 2.3 MB，不含模型与数据</span>
+  </div>
+
+  <h2>使用步骤</h2>
+  <ol>
+    <li><b>解压</b>压缩包到任意目录（路径不要有中文空格以外的特殊字符）。</li>
+    <li><b>双击 启动.bat</b>。首次运行会自动安装依赖，完成后浏览器会打开 <code>http://localhost:8501</code>。</li>
+    <li><b>登录</b>后即可配置参数、开始训练、试用模型。训练与推理全部在你自己的电脑上执行。</li>
+  </ol>
+
+  <h2>运行环境</h2>
+  <table>
+    <tr><th>项目</th><th>要求</th></tr>
+    <tr><td>操作系统</td><td>Windows 10 / 11</td></tr>
+    <tr><td>Python</td><td>3.10（需在安装时勾选 Add Python to PATH）</td></tr>
+    <tr><td>内存</td><td>建议 8 GB 以上；CPU 即可运行，有 GPU 会自动使用</td></tr>
+    <tr><td>网络</td><td>首次运行需要联网安装依赖、下载模型与数据集</td></tr>
+  </table>
+
+  <h2>账号</h2>
+  <p class="lead">页面不提供注册入口，账号由管理员统一分配。首次启动会在本机生成管理员账号 <code>admin</code> / <code>123456</code>，登录后请在「账号管理」里重置密码，再为其他人添加账号。</p>
+
+  <h2>数据与隐私</h2>
+  <ul>
+    <li>训练数据、模型与训练结果都保存在本机目录，不会上传。</li>
+    <li>页面只显示相对路径，不会暴露电脑的用户名与目录结构。</li>
+    <li>账号文件只保存密码的加盐哈希，不保存明文。</li>
+  </ul>
+
+  <div class="note">
+    <b>没有 Python 环境？</b>先到 python.org 安装 Python 3.10（勾选 Add Python to PATH），再双击 <code>启动.bat</code> 即可；
+    若公司或学校网络下载依赖失败，可在 <code>requirements.txt</code> 里把源换成镜像后重试。
+  </div>
+
+  <footer>中文情感分析训练控制台 · 本地部署版本</footer>
+</div>
+</body>
+</html>
